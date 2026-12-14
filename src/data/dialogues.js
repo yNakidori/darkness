@@ -43,7 +43,7 @@ export const dialogues = {
             },
             {
                 text: "What Is Seabrook?",
-                answer: "Item from my collection"
+                answer: "Item from my collection."
             }
         ]
     }
