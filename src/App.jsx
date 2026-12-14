@@ -2,9 +2,10 @@ import React, { useState, useRef } from "react";
 
 import DialogueBox from "./components/DialogueBox";
 import { dialogues } from "./data/dialogues";
-
 import Scene from "./components/Scene";
 import InteractiveObject from "./components/InteractiveObject";
+import InspectionViewer from "./components/InspectionViewer";
+import MicrofilmReader from "./components/MicrofilmReader";
 
 import jornal from "./assets/objects/JornalMachine.png";
 import harbinger from "./assets/objects/Harbinger.png";
@@ -12,10 +13,32 @@ import grito from "./assets/objects/QuadroGrito.png";
 import lamparina from "./assets/objects/Lamparina.png";
 import livros from "./assets/objects/Livros.png";
 import caixaTrancada from "./assets/objects/CaixaTrancada.png";
+import livroAberto from "./assets/inspection/LivroAberto.png";
 
 export default function App() {
 
       function handleInteraction(object) {
+
+            if (object === "microfilm") {
+
+                setActiveDialogue(null);
+                setActiveInspection(null);
+                setMicrofilmOpen(true);
+
+                return;
+            }
+
+            if (object === "livros") {
+
+            setActiveDialogue(null);
+
+            setActiveInspection({
+                image: livroAberto,
+                title: "A bad book"
+            });
+
+            return;
+        }
 
         const dialogue = dialogues[object];
 
@@ -56,6 +79,9 @@ export default function App() {
 
     }
     const [activeDialogue, setActiveDialogue] = useState(null);
+    const [activeInspection, setActiveInspection] = useState(null);
+    const [microfilmOpen, setMicrofilmOpen] = useState(false);
+
     const interactionCount = useRef({});
 
     return (
@@ -115,7 +141,7 @@ export default function App() {
                 onClick={() => handleInteraction("caixaTrancada")}
             />
 
-            {activeDialogue && (
+        {activeDialogue && (
             <DialogueBox
                 speaker={activeDialogue.speaker}
                 text={activeDialogue.text}
@@ -124,6 +150,22 @@ export default function App() {
                 onClose={closeDialogue}
             />
         )}
+
+        {activeInspection && (
+            <InspectionViewer
+                image={activeInspection.image}
+                title={activeInspection.title}
+                onClose={() => setActiveInspection(null)}
+            />
+
+        )}
+
+        {microfilmOpen && (
+            <MicrofilmReader
+                onClose={() => setMicrofilmOpen(false)}
+            />
+        )}
+
         </Scene>
     );
 }

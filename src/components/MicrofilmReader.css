@@ -1,0 +1,502 @@
+/* TELA FÍSICA DA MÁQUINA */
+
+.microfilm-screen {
+    position: absolute;
+
+    left: 14%;
+    top: 29%;
+    width: 72%;
+    height: 28%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: #201A13;
+
+    clip-path: polygon(
+        11% 0,
+        89% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+/* JORNAL RETANGULAR */
+
+.archive-paper {
+    position: relative;
+
+    width: 88%;
+    height: 108%;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: radial-gradient(
+        ellipse at center,
+        #DDD2B3,
+        #B3A17C
+    );
+
+    color: #30281D;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    box-shadow:
+        inset 0 0 15px #796A4D,
+        0 0 4px rgba(0, 0, 0, 0.35);
+
+    transform: translateY(4%);
+}
+
+/* CONTEÚDO COM SCROLL */
+
+.archive-article {
+    flex: 1;
+    min-height: 0;
+
+    padding: 3% 4%;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #796A4D transparent;
+}
+
+/* CABEÇALHO DO JORNAL */
+
+.newspaper-meta {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 5px;
+
+    font-size: 1.35cqw;
+
+    border-bottom: 1px solid #5F523D;
+
+    padding-bottom: 2%;
+}
+
+.newspaper-masthead {
+    font-family: Georgia, serif;
+    font-size: 3.6cqw;
+    font-weight: 900;
+
+    line-height: 1.15;
+    text-align: center;
+
+    padding: 2% 0;
+
+    border-bottom: 3px double #5F523D;
+}
+
+.newspaper-category {
+    margin-top: 3%;
+
+    font-size: 1.4cqw;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    text-align: center;
+}
+
+/* MANCHETE */
+
+.newspaper-title {
+    margin: 2% 0;
+
+    font-family: Georgia, serif;
+    font-size: 3.1cqw;
+
+    font-weight: bold;
+    line-height: 1.1;
+
+    text-align: center;
+}
+
+.newspaper-subtitle {
+    font-size: 1.85cqw;
+
+    text-align: center;
+    font-style: italic;
+
+    line-height: 1.3;
+}
+
+.newspaper-author {
+    margin: 3% 0;
+
+    font-size: 1.4cqw;
+
+    text-align: center;
+
+    border-bottom: 1px solid #8F8063;
+
+    padding-bottom: 3%;
+}
+
+/* IMAGENS DAS MATÉRIAS */
+
+.newspaper-image {
+    display: block;
+
+    width: 100%;
+    max-height: 20cqw;
+
+    object-fit: cover;
+
+    margin-bottom: 3%;
+
+    filter: grayscale(100%) sepia(30%);
+}
+
+/* COLUNAS DO JORNAL */
+
+.newspaper-columns {
+    column-count: 2;
+    column-gap: 4%;
+    column-rule: 1px solid #998B6B;
+
+    font-size: 1.85cqw;
+
+    line-height: 1.45;
+    text-align: justify;
+
+    overflow-wrap: break-word;
+}
+
+.newspaper-columns p {
+    margin: 0 0 8px;
+
+    text-indent: 8px;
+}
+
+.newspaper-columns p:first-child::first-letter {
+    font-size: 3cqw;
+    font-weight: bold;
+}
+
+/* CONTEÚDO CENSURADO */
+
+.newspaper-redacted {
+    break-inside: avoid;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    margin: 5px 0;
+}
+
+.newspaper-redacted div {
+    height: 0.9cqw;
+
+    background: #30281D;
+
+    opacity: 0.92;
+}
+
+.newspaper-redacted div:nth-child(2n) {
+    width: 93%;
+}
+
+.newspaper-redacted div:last-child {
+    width: 65%;
+}
+
+.newspaper-end {
+    text-align: center;
+
+    font-size: 1.5cqw;
+
+    padding: 3%;
+}
+
+/* RESTAURAÇÃO DE DOCUMENTOS */
+
+.archive-search {
+    flex-shrink: 0;
+
+    margin: 0;
+
+    padding: 2% 4%;
+
+    background: #A99A79;
+
+    border-top: 1px solid #65563F;
+}
+
+.archive-restricted-label {
+    font-family: monospace;
+    font-size: 1.5cqw;
+
+    letter-spacing: 1px;
+
+    text-align: center;
+
+    margin-bottom: 2%;
+}
+
+.archive-search-row {
+    display: flex;
+
+    gap: 4px;
+}
+
+.archive-search input {
+    flex: 1;
+    min-width: 0;
+
+    background: #C4B795;
+
+    border: 1px solid #65563F;
+
+    color: #30281D;
+
+    padding: 4px;
+
+    font-family: monospace;
+    font-size: 1.8cqw;
+
+    text-transform: uppercase;
+}
+
+.archive-search button {
+    background: #30281D;
+
+    color: #DDD2B3;
+
+    border: none;
+
+    padding: 4px 6px;
+
+    font-family: monospace;
+    font-size: 1.6cqw;
+
+    cursor: pointer;
+}
+
+.archive-search button:hover {
+    background: #514330;
+}
+
+.archive-message {
+    margin-top: 3%;
+
+    font-family: monospace;
+    font-size: 1.4cqw;
+
+    color: #782E23;
+
+    text-align: center;
+}
+
+/* OVERLAY DA MÁQUINA */
+
+.microfilm-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 300;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.94);
+
+    container-type: size;
+
+    animation: microfilm-appear 0.3s ease;
+}
+
+/* ESTRUTURA DA MÁQUINA */
+
+.microfilm-machine {
+    position: relative;
+
+    width: min(92%, 70.5cqh);
+    aspect-ratio: 3 / 4;
+
+    container-type: inline-size;
+}
+
+.microfilm-background {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+    image-rendering: pixelated;
+}
+
+/* BOTÃO DE FECHAR */
+
+.microfilm-close {
+    position: absolute;
+    right: 3%;
+    top: 3%;
+
+    z-index: 10;
+
+    background: transparent;
+    border: none;
+
+    color: #BC9B76;
+    font-size: 36px;
+
+    cursor: pointer;
+}
+
+.microfilm-close:hover {
+    color: #FFFFFF;
+}
+
+@keyframes microfilm-appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* CONTROLES FÍSICOS */
+
+.machine-control {
+    position: absolute;
+
+    padding: 0;
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+    z-index: 5;
+
+    transition:
+        background 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.machine-control:hover:not(:disabled),
+.machine-control:focus-visible {
+    background: rgba(217, 185, 130, 0.08);
+
+    box-shadow:
+        0 0 5px #B69B72,
+        inset 0 0 4px #B69B72;
+}
+
+.machine-control:disabled {
+    cursor: default;
+}
+
+/* INTERRUPTOR */
+
+.machine-power {
+    left: 14.2%;
+    top: 76.4%;
+
+    width: 4%;
+    height: 4.8%;
+
+    border-radius: 2px;
+}
+
+/* CARRETEL ESQUERDO */
+
+.machine-rewind {
+    left: 28.8%;
+    top: 73.6%;
+
+    width: 13%;
+    height: 10.1%;
+
+    border-radius: 50%;
+}
+
+/* CARRETEL DIREITO */
+
+.machine-forward {
+    left: 59%;
+    top: 73.6%;
+
+    width: 13%;
+    height: 10.1%;
+
+    border-radius: 50%;
+}
+
+/* REGULADOR DE LUMINOSIDADE */
+
+.machine-brightness {
+    left: 72%;
+    top: 65.5%;
+
+    width: 6%;
+    height: 4.8%;
+
+    border-radius: 50%;
+}
+
+/* IMPRESSÃO OCULTA */
+
+.newspaper-hidden-layer {
+    margin-top: 12px;
+    padding: 8px 4px;
+
+    border-top: 1px dashed #6E5F46;
+
+    color: #241810;
+
+    font-family: Georgia, serif;
+    font-size: 2.2cqw;
+
+    font-style: italic;
+    line-height: 1.5;
+    text-align: center;
+
+    animation: hidden-impression 1.5s ease-in;
+}
+
+.newspaper-hidden-layer p {
+    margin: 8px 0;
+}
+
+.newspaper-hidden-label {
+    margin-bottom: 6px;
+
+    font-size: 1.4cqw;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+@keyframes hidden-impression {
+    from {
+        opacity: 0;
+        filter: blur(3px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* DEBUG TEMPORÁRIO
+
+.machine-control {
+    outline: 1px solid red !important;
+    background: rgba(255, 0, 0, 0.2) !important;
+} */
