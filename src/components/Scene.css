@@ -1,0 +1,34 @@
+.scene-container {
+    width: 100vw;
+    height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #080605;
+    overflow: hidden;
+}
+
+.scene {
+    position: relative;
+
+    width: min(100vw, 177.7778dvh);
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+    user-select: none;
+}
+
+.scene-background {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+    image-rendering: pixelated;
+
+    pointer-events: none;
+}

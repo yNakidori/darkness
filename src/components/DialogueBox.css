@@ -1,0 +1,106 @@
+.dialogue-box {
+    position: absolute;
+
+    left: 5%;
+    right: 5%;
+    bottom: 4%;
+
+    z-index: 100;
+
+    padding: 1.2% 2%;
+
+    background: rgba(16, 12, 9, 0.97);
+
+    border: 2px solid #89694E;
+
+    box-shadow:
+        inset 0 0 0 3px #302119,
+        0 5px 20px rgba(0, 0, 0, 0.8);
+
+    color: #E8D4AC;
+
+    font-family: Georgia, serif;
+
+    animation: dialogue-appear 0.2s ease-out;
+}
+
+.dialogue-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dialogue-speaker {
+    font-size: clamp(12px, 1.2vw, 22px);
+    color: #BC9B76;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.dialogue-close {
+    border: none;
+    background: transparent;
+
+    color: #BC9B76;
+    font-size: clamp(18px, 2vw, 30px);
+
+    cursor: pointer;
+}
+
+.dialogue-close:hover {
+    color: #FFFFFF;
+}
+
+.dialogue-text {
+    padding: 1% 0;
+
+    font-size: clamp(12px, 1.4vw, 24px);
+
+    line-height: 1.5;
+}
+
+.dialogue-questions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    margin-top: 10px;
+
+    border-top: 1px solid #57402F;
+    padding-top: 10px;
+}
+
+.dialogue-option {
+    text-align: left;
+
+    background: transparent;
+    border: 1px solid transparent;
+
+    color: #BC9B76;
+
+    padding: 5px 10px;
+
+    font-family: inherit;
+    font-size: clamp(12px, 1.1vw, 20px);
+
+    cursor: pointer;
+}
+
+.dialogue-option:hover,
+.dialogue-option:focus-visible {
+    background-color: #302119;
+    border-color: #89694E;
+    color: #E8D4AC;
+}
+
+@keyframes dialogue-appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

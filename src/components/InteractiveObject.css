@@ -1,0 +1,27 @@
+.interactive-object {
+    position: absolute;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    transition: filter 0.2s ease;
+}
+
+.interactive-object img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+.interactive-object:hover,
+.interactive-object:focus-visible {
+    filter: brightness(1.25)
+            drop-shadow(0 0 4px #C5A477);
+}
