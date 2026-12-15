@@ -6,6 +6,7 @@ import Scene from "./components/Scene";
 import InteractiveObject from "./components/InteractiveObject";
 import InspectionViewer from "./components/InspectionViewer";
 import MicrofilmReader from "./components/MicrofilmReader";
+import RecordRecovery from "./components/RecordRecovery";
 
 import { startAmbient, stopAmbient, playSound } from "./services/AudioManager";
 
@@ -17,7 +18,7 @@ import livros from "./assets/objects/Livros.png";
 import caixaTrancada from "./assets/objects/CaixaTrancada.png";
 import livroAberto from "./assets/inspection/LivroAberto.png";
 
-export default function App() {
+function Bazaar() {
 
             useEffect(() => {
 
@@ -202,4 +203,17 @@ export default function App() {
 
         </Scene>
     );
+}
+
+export default function App() {
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    if (params.get("record") === "0002") {
+        return <RecordRecovery />;
+    }
+
+    return <Bazaar />;
 }
