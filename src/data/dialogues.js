@@ -21,7 +21,12 @@ export const dialogues = {
             "Something about this painting feels unsettling.",
             "You feel as though the figure is staring back.",
             "Perhaps you should stop looking at it.",
-            "Love"
+            "*******",
+            "*",
+            "**",
+            "***",
+            "****",
+            "IS THIS A CULT?"
         ]
     },
 
