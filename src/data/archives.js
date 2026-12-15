@@ -67,11 +67,6 @@ export const archives = [
         image: null,
 
         paragraphs: [
-            "Residents gathered outside their homes last evening to witness an unusual celestial occurrence as the full moon gradually disappeared beneath a reddish shadow. It is the first such spectacle documented in the archives of this newspaper.",
-
-            "While the phenomenon has been explained by scholars as a natural movement of the heavens, several elderly residents have expressed concern. According to local tradition, a darkened moon may announce a period of misfortune.",
-
-            "For most families, however, the evening provided little more than a rare opportunity to gather beneath the night sky and observe one of nature's extraordinary spectacles."
         ],
 
         restricted: true
@@ -93,11 +88,6 @@ export const archives = [
         image: null,
 
         paragraphs: [
-            "A local agricultural worker belonging to the Seabrook family has become the recipient of a considerable lottery prize, bringing an unexpected end to years of financial hardship.",
-
-            "The father of three, who has spent much of his working life in the sugarcane fields, expressed his intention to invest the money in a more secure future for his wife and children.",
-
-            "Fellow workers received the announcement with great enthusiasm, describing the family as honest, modest and particularly deserving of such good fortune."
         ],
 
         restricted: true
@@ -119,11 +109,6 @@ export const archives = [
         image: null,
 
         paragraphs: [
-            "The proprietor of a hotel situated near the central marketplace has announced a new business partnership with Mr. Seabrook, a former agricultural worker who recently acquired considerable financial means.",
-
-            "The establishment, which has suffered from the decline in foreign visitors, is expected to undergo renovations in preparation for the coming tourist season.",
-
-            "Mr. Seabrook stated that he hopes the undertaking will provide his children with opportunities that were never available to him during his own childhood."
         ],
 
         restricted: true
@@ -145,11 +130,6 @@ export const archives = [
         image: null,
 
         paragraphs: [
-            "The Seabrook family has taken residence in a newly acquired house within walking distance of the city's commercial district, leaving behind their former home among the sugarcane plantations.",
-
-            "The couple's three children are expected to benefit from improved educational opportunities, while their mother intends to devote her time to the household.",
-
-            "Neighbours who welcomed the family over the weekend described the occasion as a cheerful one. The youngest children were seen playing in the garden as their parents received visitors throughout the afternoon."
         ],
 
         restricted: true
@@ -171,11 +151,6 @@ export const archives = [
         image: null,
 
         paragraphs: [
-            "The youngest daughter of the Seabrook family was found unresponsive in her bedroom yesterday morning after her mother attempted to wake her for breakfast.",
-
-            "The attending physician reportedly found indications consistent with drowning, although the child was discovered in her bed and no evidence of flooding or standing water was present in the room.",
-
-            "Authorities have declined to offer an explanation. The family has requested privacy while arrangements are made for the funeral."
         ],
 
         restricted: true
@@ -197,11 +172,6 @@ export const archives = [
         image: null,
 
         paragraphs: [
-            "The younger son of the Seabrook family was found dead inside the bell tower of a local church yesterday afternoon, following several hours of searching by relatives and parishioners.",
-
-            "His injuries were consistent with the impact of a considerable weight. Investigators initially suspected that the church bell had fallen from its supports.",
-
-            "An examination of the tower, however, revealed that the bell remained securely suspended. The caretaker insists that it had not been lowered or rung at any point during the day."
         ],
 
         restricted: true
@@ -223,11 +193,6 @@ export const archives = [
         image: null,
 
         paragraphs: [
-            "Mr. Seabrook, recently appointed business partner of a prominent local hotel, was found dead near the establishment's lift shaft early yesterday morning.",
-
-            "The nature of his injuries led investigators to suspect a mechanical failure involving the lift carriage. Hotel employees reported hearing a considerable disturbance shortly before the discovery.",
-
-            "A mechanic summoned to examine the equipment found the carriage stationary on a different floor, with its safety mechanisms intact. Operations have been suspended pending further investigation."
         ],
 
         restricted: true
@@ -249,11 +214,6 @@ export const archives = [
         image: null,
 
         paragraphs: [
-            "Mrs. Seabrook was discovered dead inside the family residence yesterday evening, becoming the fourth member of the household to perish within a period of six weeks.",
-
-            "Although the attending physician attributed her death to extensive burns, investigators found no evidence of a fire within the building. The furniture, curtains and other household belongings were reported to be undamaged.",
-
-            "Her eldest son, Gideon Seabrook, aged twelve, is now the only surviving member of the immediate family. Arrangements are being made for his temporary care."
         ],
 
         restricted: true
@@ -275,11 +235,6 @@ export const archives = [
         image: null,
 
         paragraphs: [
-            "Gideon Seabrook, the sole surviving child of the family whose recent misfortunes have drawn considerable public attention, was found outside a local church earlier this week.",
-
-            "According to a member of the parish, the boy appeared deeply distressed and repeatedly asked whether a promise could be withdrawn once it had been made.",
-
-            "The clergy have offered their assistance and discouraged further speculation concerning the family's circumstances, attributing the child's remarks to the considerable grief he has endured."
         ],
 
         restricted: true
@@ -301,13 +256,6 @@ export const archives = [
         image: null,
 
         paragraphs: [
-            "Gideon W. Seabrook, aged twelve, was discovered dead inside his former family residence yesterday morning. His death follows those of his parents and two younger siblings in a succession of incidents that remain without satisfactory explanation.",
-
-            "Medical examination revealed injuries ordinarily associated with a fall from a considerable height. The boy, however, was discovered inside a ground-floor bedroom. No structural damage or evidence of forced entry was reported.",
-
-            "With no surviving members of the immediate household, the residence has been closed indefinitely. Authorities have made no announcement regarding further inquiries.",
-
-            "Only a few months ago, the Seabrook family was regarded as one of the most fortunate households in the district. Their sudden misfortune has prompted considerable speculation and concern among local residents."
         ],
 
         restricted: true
