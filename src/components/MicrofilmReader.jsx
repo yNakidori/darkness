@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from "react";
 
+import { playSound } from "../services/AudioManager";
+import { unlockArchiveRequest } from "../services/ArchiveService";
+
 import machine from "../assets/inspection/MicrofilmFrontal.png";
 import { archives } from "../data/archives";
 
@@ -17,7 +20,26 @@ export default function MicrofilmReader({ onClose }) {
     const [code, setCode] = useState("");
     const [message, setMessage] = useState("");
 
-    const [unlockedArchives, setUnlockedArchives] = useState([]);
+    const [loading, setLoading] = useState(false);
+
+    const [unlockedArchives, setUnlockedArchives] = useState(() => {
+
+        try {
+
+            const saved = JSON.parse(
+                localStorage.getItem("arg_unlocked_archives")
+            );
+
+            return saved && typeof saved === "object" &&
+                !Array.isArray(saved) ? saved : {};
+
+        } catch {
+
+            return {};
+
+        }
+
+    });
 
     const currentDocument = archives[page];
 
@@ -25,8 +47,8 @@ export default function MicrofilmReader({ onClose }) {
 
     const isRestricted = Boolean(currentDocument.restricted);
 
-    const isUnlocked = unlockedArchives.includes(
-        currentDocument.id
+    const isUnlocked = Array.isArray(
+        unlockedArchives[currentDocument.id]
     );
 
     const isLocked = isRestricted && !isUnlocked;
@@ -45,7 +67,7 @@ export default function MicrofilmReader({ onClose }) {
     useEffect(() => {
 
         function handleKeyDown(event) {
-            if (event.key === "Escape") {
+            if (event.key === "Escape" && !loading) {
                 onClose();
             }
         }
@@ -59,13 +81,32 @@ export default function MicrofilmReader({ onClose }) {
             );
         };
 
-    }, [onClose]);
+    }, [onClose, loading]);
+
+    useEffect(() => {
+
+    try {
+
+        localStorage.setItem(
+            "arg_unlocked_archives",
+            JSON.stringify(unlockedArchives)
+        );
+
+    } catch (error) {
+
+        console.warn("Unable to save archive progress:", error);
+
+    }
+
+}, [unlockedArchives]);
 
     // NAVEGAÇÃO ENTRE DOCUMENTOS
 
     function navigate(direction) {
 
-        if (!power) return;
+        if (!power || loading) return;
+
+        playSound("click");
 
         setCode("");
         setMessage("");
@@ -74,37 +115,63 @@ export default function MicrofilmReader({ onClose }) {
             (previous + direction + archives.length)
             % archives.length
         );
+
     }
 
     // DESBLOQUEAR DOCUMENTO
 
-    function unlockArchive(event) {
+    async function unlockArchive(event) {
 
-        event.preventDefault();
+    event.preventDefault();
 
-        if (!power || !isLocked) return;
+    if (!power || !isLocked || loading) return;
 
-        const normalizedCode = code.trim().toUpperCase();
+    const normalizedCode = code.trim().toUpperCase();
 
-        const requiredCode =
-            currentDocument.restricted.code.toUpperCase();
+    if (!normalizedCode) {
 
-        if (normalizedCode === requiredCode) {
+        setMessage("ENTER AN ARCHIVE CODE");
+        return;
 
-            setUnlockedArchives(previous => [
-                ...previous,
-                currentDocument.id
-            ]);
-
-            setCode("");
-            setMessage("");
-
-        } else {
-
-            setMessage("INVALID ARCHIVE CODE");
-
-        }
     }
+
+    playSound("click");
+
+    setLoading(true);
+    setMessage("RETRIEVING ARCHIVE...");
+
+    const archiveId = currentDocument.id;
+
+    try {
+
+        const paragraphs = await unlockArchiveRequest(
+            archiveId,
+            normalizedCode
+        );
+
+        setUnlockedArchives(previous => ({
+            ...previous,
+            [archiveId]: paragraphs
+        }));
+
+        setCode("");
+        setMessage("");
+
+    } catch (error) {
+
+        setMessage(
+            error.message === "INVALID ARCHIVE CODE"
+                ? "INVALID ARCHIVE CODE"
+                : "UNABLE TO RETRIEVE ARCHIVE"
+        );
+
+    } finally {
+
+        setLoading(false);
+
+    }
+
+}
 
     // CONTROLE DE LUMINOSIDADE
 
@@ -112,11 +179,14 @@ export default function MicrofilmReader({ onClose }) {
 
         if (!power) return;
 
+        playSound("click");
+
         setBrightness(previous =>
             previous >= MAX_BRIGHTNESS
                 ? MIN_BRIGHTNESS
                 : Math.min(previous + 20, MAX_BRIGHTNESS)
         );
+
     }
 
     return (
@@ -128,6 +198,7 @@ export default function MicrofilmReader({ onClose }) {
             <button
                 className="microfilm-close"
                 onClick={onClose}
+                disabled={loading}
                 aria-label="Close microfilm reader"
             >
                 ×
@@ -235,20 +306,19 @@ export default function MicrofilmReader({ onClose }) {
                                         )
                                     )}
 
-                                    {/* CONTEÚDO DESBLOQUEADO */}
+                                   {/* CONTEÚDO DESBLOQUEADO */}
 
                                     {isRestricted && isUnlocked && (
 
-                                        currentDocument.restricted
-                                            .paragraphs.map(
-                                                (paragraph, index) => (
+                                        unlockedArchives[currentDocument.id].map(
+                                            (paragraph, index) => (
 
-                                                    <p key={`secret-${index}`}>
-                                                        {paragraph}
-                                                    </p>
+                                                <p key={`secret-${index}`}>
+                                                    {paragraph}
+                                                </p>
 
-                                                )
                                             )
+                                        )
 
                                     )}
 
@@ -337,6 +407,7 @@ export default function MicrofilmReader({ onClose }) {
                                             aria-label="Archive code"
                                             autoComplete="off"
                                             maxLength={30}
+                                            disabled={loading}
                                             onChange={event => {
 
                                                 setCode(event.target.value);
@@ -345,8 +416,8 @@ export default function MicrofilmReader({ onClose }) {
                                             }}
                                         />
 
-                                        <button type="submit">
-                                            RESTORE
+                                       <button type="submit" disabled={loading}>
+                                            {loading ? "READING..." : "RESTORE"}
                                         </button>
 
                                     </div>
@@ -379,7 +450,7 @@ export default function MicrofilmReader({ onClose }) {
                     aria-label="Power"
                     aria-pressed={power}
                     title="Power"
-                    onClick={() => setPower(value => !value)}
+                    onClick={() => { playSound("click"); setPower(value => !value); }}
                 />
 
                 {/* CARRETEL ESQUERDO */}
@@ -388,7 +459,7 @@ export default function MicrofilmReader({ onClose }) {
                     className="machine-control machine-rewind"
                     aria-label="Previous document"
                     title="Rewind"
-                    disabled={!power}
+                    disabled={!power || loading}
                     onClick={() => navigate(-1)}
                 />
 
@@ -398,7 +469,7 @@ export default function MicrofilmReader({ onClose }) {
                     className="machine-control machine-forward"
                     aria-label="Next document"
                     title="Forward"
-                    disabled={!power}
+                    disabled={!power || loading}
                     onClick={() => navigate(1)}
                 />
 

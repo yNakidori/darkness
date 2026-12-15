@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 
 import DialogueBox from "./components/DialogueBox";
 import { dialogues } from "./data/dialogues";
@@ -6,6 +6,8 @@ import Scene from "./components/Scene";
 import InteractiveObject from "./components/InteractiveObject";
 import InspectionViewer from "./components/InspectionViewer";
 import MicrofilmReader from "./components/MicrofilmReader";
+
+import { startAmbient, stopAmbient, playSound } from "./services/AudioManager";
 
 import jornal from "./assets/objects/JornalMachine.png";
 import harbinger from "./assets/objects/Harbinger.png";
@@ -17,7 +19,29 @@ import livroAberto from "./assets/inspection/LivroAberto.png";
 
 export default function App() {
 
+            useEffect(() => {
+
+            window.addEventListener("click", startAmbient);
+            window.addEventListener("keydown", startAmbient);
+
+            return () => {
+
+                window.removeEventListener("click", startAmbient);
+                window.removeEventListener("keydown", startAmbient);
+
+                stopAmbient();
+
+            };
+
+        }, []);
+
       function handleInteraction(object) {
+
+            if (dialogues[object]) {
+                playSound("chat");
+            } else {
+                playSound("click");
+            }
 
             if (object === "microfilm") {
 
@@ -74,6 +98,8 @@ export default function App() {
     }
 
     function closeDialogue() {
+
+        playSound("close");
 
         setActiveDialogue(null);
 
@@ -155,15 +181,23 @@ export default function App() {
             <InspectionViewer
                 image={activeInspection.image}
                 title={activeInspection.title}
-                onClose={() => setActiveInspection(null)}
+                onClose={() => {
+                    playSound("close");
+                    setActiveInspection(null);
+                }}
             />
 
         )}
 
         {microfilmOpen && (
+
             <MicrofilmReader
-                onClose={() => setMicrofilmOpen(false)}
+                onClose={() => {
+                    playSound("close");
+                    setMicrofilmOpen(false);
+                }}
             />
+
         )}
 
         </Scene>

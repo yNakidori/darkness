@@ -1,7 +1,7 @@
 export const archives = [
     {
         id: "001",
-        newspaper: "The Seabrook Chronicle",
+        newspaper: "The Haitian ",
         date: "June 12, 1952",
         edition: "Vol. I — No. 001",
         category: "LOCAL NEWS",
@@ -17,7 +17,9 @@ export const archives = [
         paragraphs: [
             "The harbor is expected to become one of the most important commercial and tourist destinations in the region.",
 
-            "Local merchants have welcomed the announcement, anticipating a period of prosperity for the entire community."
+            "Local merchants have welcomed the announcement, anticipating a period of prosperity for the entire community.",
+
+            "Farming families see this as an opportunity to explore new business ventures and regional development; however, some believe that the introduction of foreign cultures could contribute to the devaluation of local religions."
         ],
 
         restricted: null
@@ -25,65 +27,61 @@ export const archives = [
 
     {
         id: "002",
-        newspaper: "The Seabrook Chronicle",
-        date: "October 21, 1956",
-        edition: "Vol. V — No. 002",
+        newspaper: "L'Estere",
+        date: "October 21, 1952",
+        edition: "Vol. V — No. 034",
         category: "INVESTIGATION",
 
         title: "Local Family Reported Missing",
 
-        subtitle: "Authorities refuse to disclose further information.",
+        subtitle: "Reports of the living dead sighted in the Gonaïves region.",
 
         author: "Unknown",
 
         image: null,
 
         paragraphs: [
-            "A family has been reported missing under circumstances that remain unexplained."
+            "Residents of Gonaïves claim to have seen the figure of a man—with parts of his head seemingly falling apart—walking near an area known to be used for 'sorcery' and religious events.",
+
+            "The local authorities have not commented on the reports, but some residents have expressed concern about the possibility of a 'curse' affecting the region.",
+
+            "Some believe that the site is prone to the performance of rituals and attribute to it the possibility of reanimating dead bodies."
         ],
 
-        restricted: {
-            code: "SB-011",
-
-            paragraphs: [
-                "According to an unpublished witness statement, an unidentified visitor was seen near the residence.",
-
-                "The original testimony was removed from public records shortly after the investigation began."
-            ]
-        }
+        restricted: null
     },
 
     {
-        id: "003",
-        newspaper: "The Seabrook Chronicle",
-        date: "January 4, 2027",
-        edition: "No. 003",
-        category: "LOCAL NEWS",
+        id: "013",
+        newspaper: "*********",
+        date: "***** *, ****",
+        edition: "****. ***",
+        category: "********",
 
-        title: "An Archive That Should Not Exist",
+        title: "The World Behind ****",
 
-        subtitle: "Unidentified records discovered by independent investigators.",
+        subtitle: "Future-gazing analysis, predictions and speculation",
 
         author: "Unknown",
 
         image: null,
 
         paragraphs: [
-            "An unusual digital archive has attracted the attention of a small online community.",
+            "undefined"
+                ],
 
-            "Several visitors claim that the documents contain references to events that have not yet taken place."
-        ],
-
-        restricted: null,
+        restricted: true,
         visibleAtLowBrightness: {
             label: "???",
 
             paragraphs: [
                 "Life is death",
 
-                // "I have been waiting for you.",
+                "I have been waiting for you.",
 
-                // "There are things that only exist in the absence of light."
+                "Now I see you.",
+
+                "You aren’t safe behind that screen or anywhere else, for that matter. I see, I hear, and I know everything that’s going on inside that little head of yours. And I have the perfect place for you in my collection."
             ]
         }
     }
