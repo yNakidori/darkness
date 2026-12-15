@@ -1,7 +1,7 @@
 
 # Almost Full Darkness
 
-An interactive companion experience by Mage Hand.
+An interactive companion experience by Trauma Team.
 
 ## About
 
@@ -29,7 +29,7 @@ Server-side credentials are required to access restricted archives.
 
 ## Credits
 
-Written and developed by Mage Hand.
+Written and developed by *****.
 
 ---
 
