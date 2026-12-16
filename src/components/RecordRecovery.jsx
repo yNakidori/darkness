@@ -74,6 +74,7 @@ export default function RecordRecovery() {
     const [playbackVersion, setPlaybackVersion] = useState(0);
     const [muted, setMuted] = useState(false);
     const [reply, setReply] = useState("");
+    const [clearedAtPlayback, setClearedAtPlayback] = useState(null);
 
     const screenRef = useRef(null);
     const autoScrollRef = useRef(true);
@@ -355,6 +356,24 @@ export default function RecordRecovery() {
 
     if (!normalizedInput) return;
 
+    if (normalizedInput === "CLEAR") {
+
+    playSound("click");
+
+    setClearedAtPlayback(playbackVersion);
+    setMessage("");
+
+    if (isInitialTransmission) {
+        setCode("");
+    } else {
+        setReply("");
+    }
+
+    autoScrollRef.current = true;
+
+    return;
+    }
+
     playSound("click");
 
     setLoading(true);
@@ -449,13 +468,27 @@ export default function RecordRecovery() {
 
                     {/* TRANSMISSÃO INICIAL */}
 
-                    <div className="relay-transmission">
-                        INCOMING TRANSMISSION
-                    </div>
+                    {(isInitialTransmission || clearedAtPlayback === null) && (
+
+                        <>
+                            <div className="relay-transmission">
+                                INCOMING TRANSMISSION
+                            </div>
+
+                            <p>
+                                <TransmissionText
+                                    text="If you can hear us, please identify your destination."
+                                    speed={55}
+                                    onTypingChange={setInitialReceiving}
+                                />
+                            </p>
+                        </>
+
+                    )}
 
                     <p>
                         <TransmissionText
-                            text="If you can hear us, please identify your destination."
+                            text="If you can hear us, please identify yourself."
                             speed={55}
                             onTypingChange={setInitialReceiving}
                         />
@@ -476,8 +509,7 @@ export default function RecordRecovery() {
 
                     {/* RESPOSTA RECEBIDA */}
 
-                    {paragraphs !== null && (
-
+                    {paragraphs !== null && playbackVersion !== clearedAtPlayback && (
                         <div className="relay-response">
 
                             <TransmissionText
